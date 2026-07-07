@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Royal Rasoi · Indian Fine Dining</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ----- DARK THEME ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0d0a08;
+      color: #ece3da;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ---------- NAVBAR (dark) ---------- */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13, 10, 8, 0.92);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+      padding: 1rem 0;
+      border-bottom: 1px solid #2a201b;
+    }
+
+    .navbar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #f0e3d8;
+    }
+    .logo span {
+      color: #c79a7a;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+      font-weight: 500;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #d6c8bc;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background: #c79a7a;
+      transition: 0.3s;
+    }
+    .nav-links a:hover {
+      color: #f0e3d8;
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    .nav-cta {
+      background: #c79a7a;
+      color: #0d0a08 !important;
+      padding: 0.5rem 1.4rem;
+      border-radius: 40px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .nav-cta::after {
+      display: none !important;
+    }
+    .nav-cta:hover {
+      background: #e0b89a !important;
+      color: #0d0a08 !important;
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: #d6c8bc;
+    }
+
+    /* ---------- BANNER (dark) ---------- */
+    .banner {
+      padding: 4rem 0 5rem;
+      background: linear-gradient(145deg, #14100c 0%, #0d0a08 80%);
+    }
+    .banner-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .banner-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 4.2rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: #f0e3d8;
+    }
+    .banner-text h1 i {
+      color: #c79a7a;
+      font-weight: 400;
+    }
+    .banner-text p {
+      font-size: 1.2rem;
+      color: #b7a699;
+      margin: 1.8rem 0 2.2rem;
+      max-width: 90%;
+      font-weight: 300;
+    }
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 0.9rem 2.4rem;
+      border-radius: 60px;
+      font-weight: 600;
+      border: none;
+      background: #c79a7a;
+      color: #0d0a08;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.25s;
+      box-shadow: 0 6px 18px rgba(199, 154, 122, 0.15);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #c79a7a;
+      color: #c79a7a;
+    }
+    .btn-outline:hover {
+      background: #c79a7a;
+      color: #0d0a08;
+    }
+    .btn-primary:hover {
+      background: #e0b89a;
+      color: #0d0a08;
+    }
+    .banner-image {
+      display: flex;
+      justify-content: center;
+    }
+    .banner-image img {
+      width: 100%;
+      max-width: 500px;
+      border-radius: 40px 40px 40px 0;
+      box-shadow: 0 30px 40px -20px rgba(0,0,0,0.7);
+      object-fit: cover;
+      aspect-ratio: 4/3;
+      background: #2a201b;
+    }
+
+    /* ---------- SECTION HEADER (dark) ---------- */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #f0e3d8;
+    }
+    .section-sub {
+      color: #b7a699;
+      font-weight: 300;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ---------- MENU (dark) ---------- */
+    .menu-section {
+      padding: 4rem 0 5rem;
+      background: #0d0a08;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.8rem;
+    }
+    .menu-card {
+      background: #1c1612;
+      padding: 2rem 1.2rem;
+      border-radius: 32px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+      text-align: center;
+      transition: 0.2s;
+      border: 1px solid #2a201b;
+    }
+    .menu-card:hover {
+      transform: translateY(-6px);
+      border-color: #c79a7a;
+    }
+    .menu-card i {
+      font-size: 2.5rem;
+      color: #c79a7a;
+      margin-bottom: 0.8rem;
+    }
+    .menu-card h4 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #f0e3d8;
+    }
+    .menu-card p {
+      color: #b7a699;
+      font-size: 0.9rem;
+      margin: 0.5rem 0;
+    }
+    .price {
+      font-weight: 700;
+      color: #c79a7a;
+      font-size: 1.2rem;
+    }
+
+    /* ---------- GALLERY (dark) ---------- */
+    .gallery-section {
+      padding: 2rem 0 5rem;
+      background: #14100c;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.2rem;
+    }
+    .gallery-grid img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      border-radius: 28px;
+      transition: 0.3s;
+      background: #2a201b;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      border: 1px solid #2a201b;
+    }
+    .gallery-grid img:hover {
+      transform: scale(1.02);
+      border-color: #c79a7a;
+      box-shadow: 0 16px 30px rgba(0,0,0,0.7);
+    }
+
+    /* ---------- ABOUT (dark) ---------- */
+    .about-section {
+      padding: 4rem 0 5rem;
+      background: #0d0a08;
+    }
+    .about-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-text p {
+      color: #c4b5a8;
+      font-size: 1.1rem;
+      margin: 1.2rem 0;
+      font-weight: 300;
+    }
+    .about-text .signature {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: #c79a7a;
+    }
+
+    /* ---------- BOOK A TABLE (dark) ---------- */
+    .book-section {
+      padding: 4rem 0 5rem;
+      background: #14100c;
+    }
+    .book-card {
+      background: #1c1612;
+      padding: 3rem 3.5rem;
+      border-radius: 60px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+      max-width: 900px;
+      margin: 0 auto;
+      border: 1px solid #2a201b;
+    }
+    .book-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8rem 2.5rem;
+      margin-top: 1.5rem;
+    }
+    .book-form input, .book-form select {
+      padding: 1rem 1.2rem;
+      border-radius: 50px;
+      border: 1px solid #2a201b;
+      background: #0d0a08;
+      color: #ece3da;
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      transition: 0.2s;
+    }
+    .book-form input::placeholder {
+      color: #7a6a5a;
+    }
+    .book-form input:focus, .book-form select:focus {
+      outline: none;
+      border-color: #c79a7a;
+      box-shadow: 0 0 0 3px rgba(199, 154, 122, 0.2);
+      background: #14100c;
+    }
+    .book-form .full-width {
+      grid-column: span 2;
+    }
+    .book-form .btn {
+      grid-column: span 2;
+      justify-self: center;
+      width: 60%;
+      padding: 1rem;
+      background: #c79a7a;
+      color: #0d0a08;
+      font-weight: 700;
+    }
+    .book-form .btn:hover {
+      background: #e0b89a;
+    }
+
+    /* ---------- SERVICES (dark) ---------- */
+    .services-section {
+      padding: 4rem 0 5rem;
+      background: #0d0a08;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+    }
+    .service-item {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-radius: 48px;
+      background: #1c1612;
+      border: 1px solid #2a201b;
+      transition: 0.2s;
+    }
+    .service-item:hover {
+      border-color: #c79a7a;
+    }
+    .service-item i {
+      font-size: 2.8rem;
+      color: #c79a7a;
+      margin-bottom: 1rem;
+    }
+    .service-item h4 {
+      font-weight: 600;
+      color: #f0e3d8;
+    }
+    .service-item p {
+      color: #b7a699;
+    }
+
+    /* ---------- BLOG (dark) ---------- */
+    .blog-section {
+      padding: 4rem 0 5rem;
+      background: #14100c;
+    }
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .blog-card {
+      background: #1c1612;
+      border-radius: 40px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      transition: 0.2s;
+      border: 1px solid #2a201b;
+    }
+    .blog-card:hover {
+      transform: translateY(-6px);
+      border-color: #c79a7a;
+    }
+    .blog-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background: #2a201b;
+    }
+    .blog-content {
+      padding: 1.5rem 1.8rem 2rem;
+    }
+    .blog-content .tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #c79a7a;
+      font-weight: 600;
+    }
+    .blog-content h4 {
+      margin: 0.5rem 0;
+      font-size: 1.3rem;
+      font-family: 'Playfair Display', serif;
+      color: #f0e3d8;
+    }
+    .blog-content p {
+      color: #b7a699;
+      font-weight: 300;
+      font-size: 0.95rem;
+    }
+
+    /* ---------- FOOTER (dark) ---------- */
+    .footer {
+      background: #0a0806;
+      color: #b7a699;
+      padding: 3rem 0 2rem;
+      border-top: 1px solid #1c1612;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .footer h5 {
+      color: #f0e3d8;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      font-size: 1.1rem;
+    }
+    .footer p, .footer a {
+      color: #b7a699;
+      font-weight: 300;
+      text-decoration: none;
+      display: block;
+      margin: 0.5rem 0;
+      transition: 0.2s;
+    }
+    .footer a:hover {
+      color: #f0e3d8;
+    }
+    .footer .socials {
+      display: flex;
+      gap: 1.2rem;
+      margin-top: 1rem;
+    }
+    .footer .socials a {
+      font-size: 1.4rem;
+      color: #b7a699;
+    }
+    .footer .socials a:hover {
+      color: #c79a7a;
+    }
+    .footer-copy {
+      border-top: 1px solid #1c1612;
+      padding-top: 2rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #7a6a5a;
+    }
+    .footer-copy i {
+      color: #c79a7a;
+    }
+
+    /* ---------- RESPONSIVE (dark) ---------- */
+    @media (max-width: 900px) {
+      .banner-grid, .about-wrapper {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .banner-text p { max-width: 100%; }
+      .btn-group { justify-content: center; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .blog-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .book-form { grid-template-columns: 1fr; }
+      .book-form .full-width, .book-form .btn { grid-column: span 1; }
+      .book-form .btn { width: 100%; }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        background: #14100c;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        padding: 2rem;
+        gap: 1.5rem;
+        box-shadow: 0 20px 30px rgba(0,0,0,0.7);
+        border-bottom: 1px solid #2a201b;
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .hamburger {
+        display: block;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .gallery-grid { grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .banner-text h1 { font-size: 2.8rem; }
+      .section-title { font-size: 2.2rem; }
+      .book-card { padding: 2rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="logo">Royal <span>Rasoi</span></div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#book" class="nav-cta">Book a Table</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- BANNER -->
+  <section class="banner" id="banner">
+    <div class="container banner-grid">
+      <div class="banner-text">
+        <h1>Where <i>flavours</i> <br>tell stories</h1>
+        <p>Seasonal ingredients, timeless recipes — every dish is crafted with passion. Dine with us and savour the art of fine cuisine.</p>
+        <div class="btn-group">
+          <a href="#book" class="btn btn-primary">Reserve a table</a>
+          <a href="#menu" class="btn btn-outline">Explore menu</a>
+        </div>
+      </div>
+      <div class="banner-image">
+        <img src="https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Restaurant interior" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU - updated with Indian dishes & prices in ₹ -->
+  <section class="menu-section" id="menu">
+    <div class="container">
+      <div class="section-sub">— our selection</div>
+      <h2 class="section-title">Signature Menu</h2>
+      <div class="menu-grid">
+        <!-- Butter Chicken -->
+        <div class="menu-card">
+          <i class="fas fa-drumstick-bite"></i>
+          <h4>Butter Chicken</h4>
+          <p>Creamy tomato butter gravy with tender chicken.</p>
+          <span class="price">₹399</span>
+        </div>
+        <!-- Hyderabadi Chicken Biryani -->
+        <div class="menu-card">
+          <i class="fas fa-utensils"></i>
+          <h4>Hyderabadi Chicken Biryani</h4>
+          <p>Aromatic basmati rice with authentic spices.</p>
+          <span class="price">₹349</span>
+        </div>
+        <!-- Paneer Tikka -->
+        <div class="menu-card">
+          <i class="fas fa-seedling"></i>
+          <h4>Paneer Tikka</h4>
+          <p>Charcoal grilled cottage cheese with Indian spices.</p>
+          <span class="price">₹299</span>
+        </div>
+        <!-- Mutton Rogan Josh -->
+        <div class="menu-card">
+          <i class="fas fa-fire"></i>
+          <h4>Mutton Rogan Josh</h4>
+          <p>Traditional Kashmiri lamb curry.</p>
+          <span class="price">₹499</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY - updated with Indian food images -->
+  <section class="gallery-section" id="gallery">
+    <div class="container">
+      <div class="section-sub">— visual feast</div>
+      <h2 class="section-title">Our gallery</h2>
+      <div class="gallery-grid">
+        <img src="https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Indian dish 1" loading="lazy">
+        <img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Indian dish 2" loading="lazy">
+        <img src="https://images.pexels.com/photos/750073/pexels-photo-750073.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Indian dish 3" loading="lazy">
+        <img src="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Indian dish 4" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="about">
+    <div class="container about-wrapper">
+      <div class="about-text">
+        <div class="section-sub">— our story</div>
+        <h2 class="section-title">About Royal Rasoi</h2>
+        <p>Nestled in the heart of the city, Royal Rasoi is where culinary heritage meets modern elegance. Every plate is a tribute to local farmers, artisanal producers, and the joy of sharing good food.</p>
+        <p>Chef Marie curates a seasonal menu that changes with the rhythm of nature — each dish tells a story of place and memory.</p>
+        <div class="signature">— Marie & team</div>
+      </div>
+      <div style="background: #2a201b; border-radius: 40px; min-height: 280px; background-image: url('https://images.pexels.com/photos/260922/pexels-photo-260922.jpeg?auto=compress&cs=tinysrgb&w=600'); background-size: cover; background-position: center; border: 1px solid #2a201b;"></div>
+    </div>
+  </section>
+
+  <!-- BOOK A TABLE -->
+  <section class="book-section" id="book">
+    <div class="container">
+      <div class="section-sub">— reserve</div>
+      <h2 class="section-title">Book a table</h2>
+      <div class="book-card">
+        <form id="bookingForm" class="book-form">
+          <input type="text" placeholder="Your name" required>
+          <input type="email" placeholder="Email address" required>
+          <input type="tel" placeholder="Phone number">
+          <input type="date" required>
+          <input type="time" required>
+          <select required><option value="">Guests</option><option>1</option><option>2</option><option>3</option><option>4+</option></select>
+          <input type="text" placeholder="Special requests" class="full-width">
+          <button type="submit" class="btn btn-primary full-width">Confirm booking</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services-section" id="services">
+    <div class="container">
+      <div class="section-sub">— excellence</div>
+      <h2 class="section-title">Our services</h2>
+      <div class="services-grid">
+        <div class="service-item"><i class="fas fa-wine-bottle"></i><h4>Wine pairing</h4><p>Curated by sommelier</p></div>
+        <div class="service-item"><i class="fas fa-birthday-cake"></i><h4>Private events</h4><p>Celebrations & gatherings</p></div>
+        <div class="service-item"><i class="fas fa-truck"></i><h4>Home delivery</h4><p>Fine dining at home</p></div>
+        <div class="service-item"><i class="fas fa-concierge-bell"></i><h4>Concierge</h4><p>Tailored experiences</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section class="blog-section" id="blog">
+    <div class="container">
+      <div class="section-sub">— stories</div>
+      <h2 class="section-title">From our blog</h2>
+      <div class="blog-grid">
+        <div class="blog-card"><img src="https://images.pexels.com/photos/1055059/pexels-photo-1055059.jpeg?auto=compress&cs=tinysrgb&w=400" alt="blog1" loading="lazy"><div class="blog-content"><span class="tag">seasonal</span><h4>Winter truffle menu</h4><p>Discover our new winter tasting menu with black truffle from Périgord.</p></div></div>
+        <div class="blog-card"><img src="https://images.pexels.com/photos/2253643/pexels-photo-2253643.jpeg?auto=compress&cs=tinysrgb&w=400" alt="blog2" loading="lazy"><div class="blog-content"><span class="tag">behind the scenes</span><h4>Meet the kitchen team</h4><p>Get to know the passionate chefs behind every plate at Royal Rasoi.</p></div></div>
+        <div class="blog-card"><img src="https://images.pexels.com/photos/2791814/pexels-photo-2791814.jpeg?auto=compress&cs=tinysrgb&w=400" alt="blog3" loading="lazy"><div class="blog-content"><span class="tag">sustainability</span><h4>Zero-waste kitchen</h4><p>How we reduce waste and celebrate every ingredient from root to stem.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><h5>Royal Rasoi</h5><p>Fine dining · Seasonal · Crafted with love</p><div class="socials"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-tripadvisor"></i></a></div></div>
+        <div><h5>Contact</h5><a href="#">+1 (555) 234-5678</a><a href="#">hello@royalrasoi.com</a><a href="#">12 Rue de Gourmet, NYC</a></div>
+        <div><h5>Hours</h5><p>Mon–Thu: 17:00 – 23:00</p><p>Fri–Sat: 17:00 – 00:00</p><p>Sun: closed</p></div>
+        <div><h5>Quick links</h5><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#book">Reservations</a></div>
+      </div>
+      <div class="footer-copy">© 2026 Royal Rasoi — crafted with <i class="fas fa-heart"></i></div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile hamburger toggle
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // close nav on link click (mobile)
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // Booking form alert
+    const bookingForm = document.getElementById('bookingForm');
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('✅ Thank you! Your table reservation has been requested. We\'ll confirm shortly.');
+      bookingForm.reset();
+    });
+
+    // smooth anchor scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href === "#" || href === "") return;
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
